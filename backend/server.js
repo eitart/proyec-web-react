@@ -329,7 +329,18 @@ app.post("/api/empleados", (req, res) => {
   res.json({ mensaje: "Vendedor registrado." });
 });
 
-app.listen(3001, (err) => {
+// Servir el frontend compilado (en producción, dentro del contenedor)
+const publicDir = process.env.PUBLIC_DIR;
+if (publicDir) {
+  app.use(express.static(publicDir));
+  app.use((req, res, next) => {
+    if (req.method !== "GET" || req.path.startsWith("/api")) return next();
+    res.sendFile("index.html", { root: publicDir });
+  });
+}
+
+const PORT = process.env.PORT || 3001;
+app.listen(PORT, (err) => {
   if (err) throw err;
-  console.log("API ElectroStore + SQLite3 corriendo en http://localhost:3001");
+  console.log(`API ElectroStore + SQLite3 corriendo en http://localhost:${PORT}`);
 });

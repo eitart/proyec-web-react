@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 
-const API = "http://localhost:3001/api";
+const API = "/api";
 
 export default function Productos({ mostrarAviso }) {
-  // 1. ESTADOS
+  // estados
   const [productos, setProductos] = useState([]);
   const [mostrarForm, setMostrarForm] = useState(false);
 
@@ -15,7 +15,7 @@ export default function Productos({ mostrarAviso }) {
   const [stock, setStock] = useState("");
   const [foto, setFoto] = useState("");
 
-  // 2. FUNCIONES Y CARGA INICIAL
+  // funcionesss
   async function cargarProductos() {
     const res = await fetch(`${API}/productos`);
     const lista = await res.json();
@@ -61,7 +61,6 @@ export default function Productos({ mostrarAviso }) {
     cargarProductos();
   }
 
-  // 3. INTERFAZ VISUAL
   return (
     <div>
       <section className="hero-banner">

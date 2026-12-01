@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 
-const API = "http://localhost:3001/api";
+const API = "/api";
 
 export default function Perfil({ usuario, onSalir }) {
-  // 1. ESTADOS
+  // estadosss
   const [empleado, setEmpleado] = useState(null);
   const [resumen, setResumen] = useState({ cantidad: 0, total: 0 });
 

@@ -2,7 +2,7 @@ import { DatabaseSync } from "node:sqlite";
 import { createHash } from "node:crypto";
 
 // 1. Abrimos (o creamos) la base de datos SQLite3 en la carpeta backend/
-const db = new DatabaseSync(import.meta.dirname + "/datitos.db");
+const db = new DatabaseSync(process.env.DB_PATH || import.meta.dirname + "/datitos.db");
 
 // Encendemos la validación de llaves foráneas (relaciones entre tablas)
 db.exec("PRAGMA foreign_keys = ON");
