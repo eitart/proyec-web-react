@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 const API = "/api";
 
 export default function Clientes({ mostrarAviso }) {
-  // 1. ESTADOS
+  //estadoss
   const [clientes, setClientes] = useState([]);
   const [historial, setHistorial] = useState([]);
   const [buscar, setBuscar] = useState("");
@@ -16,7 +16,7 @@ export default function Clientes({ mostrarAviso }) {
   const [direccion, setDireccion] = useState("");
   const [email, setEmail] = useState("");
 
-  // 2. FUNCIONES Y CARGA INICIAL
+  //funcioness y carga
   async function cargarClientes(textoBuscar) {
     const res = await fetch(`${API}/clientes?buscar=${textoBuscar}`);
     const datos = await res.json();
@@ -54,7 +54,6 @@ export default function Clientes({ mostrarAviso }) {
     cargarClientes(buscar);
   }
 
-  // 3. INTERFAZ VISUAL
   return (
     <div>
       <div className="fila-entre">

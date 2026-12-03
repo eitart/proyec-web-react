@@ -3,11 +3,11 @@ import { useState } from "react";
 const API = "/api";
 
 export default function Login({ onLogin, mostrarAviso }) {
-  // 1. ESTADOS DE LOS INPUTS
+  // estadoss inputs
   const [ci, setCi] = useState("");
   const [password, setPassword] = useState("");
 
-  // 2. ENVIAR DATOS AL SERVIDOR
+  // enviar datosss
   async function enviarLogin(e) {
     e.preventDefault();
 
@@ -25,8 +25,6 @@ export default function Login({ onLogin, mostrarAviso }) {
 
     onLogin(datos);
   }
-
-  // 3. INTERFAZ VISUAL
   return (
     <div className="grilla-login">
       <section className="hero-banner">

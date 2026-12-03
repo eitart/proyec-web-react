@@ -167,7 +167,13 @@ export default function Productos({ mostrarAviso }) {
           <article key={p.codProducto} className="card-producto">
             <div className="caja-foto">
               <span>📦</span>
-              {p.foto && <img src={p.foto} alt={p.nombre} />}
+              {p.foto && (
+                <img
+                  src={p.foto}
+                  alt={p.nombre}
+                  onError={(e) => (e.currentTarget.style.display = "none")}
+                />
+              )}
               <span className="etiqueta-categoria">
                 {p.categoria || "Electrodoméstico"}
               </span>

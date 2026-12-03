@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 const API = "/api";
 
 export default function Admin({ mostrarAviso }) {
-  // 1. ESTADOS
+  //estadoss
   const [vendedores, setVendedores] = useState([]);
 
   const [CI, setCI] = useState("");
@@ -14,7 +14,7 @@ export default function Admin({ mostrarAviso }) {
   const [salario, setSalario] = useState("");
   const [password, setPassword] = useState("");
 
-  // 2. FUNCIONES Y CARGA INICIAL
+  // funcioness y carga
   async function cargarVendedores() {
     const res = await fetch(`${API}/empleados`);
     const lista = await res.json();
@@ -63,7 +63,6 @@ export default function Admin({ mostrarAviso }) {
     cargarVendedores();
   }
 
-  // 3. INTERFAZ VISUAL
   return (
     <div>
       <div className="bloque-titulo">

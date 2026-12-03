@@ -7,18 +7,18 @@ import Clientes from "./components/Clientes.jsx";
 import Proveedores from "./components/Proveedores.jsx";
 import Admin from "./components/Admin.jsx";
 
-// Si el navegador ya tenía una sesión guardada, la leemos antes de arrancar
+// se lee si estaba en sesion
 const sesionInicial = JSON.parse(
   localStorage.getItem("electrostore_usuario") || "null"
 );
 
 export default function App() {
-  // 1. ESTADOS GLOBALES DE LA APLICACIÓN
+  // estadoss globales
   const [usuario, setUsuario] = useState(sesionInicial);
   const [pagina, setPagina] = useState("perfil");
   const [aviso, setAviso] = useState(null);
 
-  // 2. FUNCIONES PARA MANEJAR SESIÓN Y NAVEGACIÓN
+  // funcioenes para manejar sesion y navegacion
   function mostrarAviso(texto, tipo = "exito") {
     setAviso({ texto, tipo });
   }
@@ -48,7 +48,7 @@ export default function App() {
       <header className="encabezado">
         <div className="barra-superior">
           <button className="logo-circulo" onClick={() => irA("perfil")}>
-            ES
+
           </button>
 
           <div className="acciones-sesion">

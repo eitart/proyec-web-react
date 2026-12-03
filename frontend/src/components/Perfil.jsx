@@ -7,7 +7,7 @@ export default function Perfil({ usuario, onSalir }) {
   const [empleado, setEmpleado] = useState(null);
   const [resumen, setResumen] = useState({ cantidad: 0, total: 0 });
 
-  // 2. CARGAR DATOS AL ABRIR LA PANTALLA
+  // cargar datotes
   async function cargarPerfil() {
     const res = await fetch(`${API}/perfil/${usuario.idEmpleado}`);
     if (!res.ok) {
@@ -23,14 +23,13 @@ export default function Perfil({ usuario, onSalir }) {
     cargarPerfil();
   }, []);
 
-  // Mientras el servidor responde, mostramos un mensaje simple
+  // mensaje de espera por si se tarda en la carga de datos
   if (!empleado) {
     return <p className="texto-gris">Cargando perfil...</p>;
   }
 
   const iniciales = empleado.nombre.slice(0, 2).toUpperCase();
 
-  // 3. INTERFAZ VISUAL
   return (
     <div>
       <div className="bloque-titulo">
